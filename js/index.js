@@ -43,7 +43,7 @@ app.post('/cadastro', async (req, res) =>  {
             [nome, email, senhaCript]
         );
         res.json({ mensagem: 'Usuario clicado', usuario: result.rows[0] });
-        } catch (err) {
+    } catch (err) {
         console.error('ERRO NO CADASTRO:', err);
 
         if (err.code === '23505') {
@@ -53,10 +53,10 @@ app.post('/cadastro', async (req, res) =>  {
         }
 
         res.status(500).json({
-            erro: 'Erro interno: ' + err.message
+            erro: 'Erro interno no cadastro'
         });
     }
-});
+);
 
 app.post('/login', async(req, res) => {
     const { email, senha } = req.body;
